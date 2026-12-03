@@ -1,0 +1,14 @@
+# Railway Nixpacks configuration — Node.js 22, Python 3, ffmpeg, curl, latest yt-dlp, & native sharp/canvas linux-x64 binaries
+[phases.setup]
+nixPkgs = ["nodejs_22", "python3", "ffmpeg", "curl", "yt-dlp"]
+
+[phases.install]
+cmds = [
+  "npm install --include=optional --no-audit --no-fund --legacy-peer-deps",
+  "npm install --include=optional --os=linux --cpu=x64 --no-save --no-audit --no-fund --legacy-peer-deps sharp@^0.33.5 @napi-rs/canvas@^0.1.65",
+  "node -e 'require(`sharp`); console.log(`[BUILD] sharp linux-x64 OK`)' || npm rebuild sharp --include=optional",
+  "mkdir -p bin && curl -fsSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o bin/yt-dlp && chmod +x bin/yt-dlp || true"
+]
+
+[start]
+cmd = "node bot.js"
